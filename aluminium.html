@@ -298,7 +298,7 @@
   <a class="brand" href="./"><img class="mark" src="helix-mark-white.png" alt="Helix mark"><img class="word" src="helix-wordmark-white.png" alt="Helix Engineering"></a>
   <nav class="pill glass">
     <a href="products.html" class="on">Products</a>
-    <a href="./#compounds">Compounds</a>
+    <a href="./#compounds">Elastomers</a>
     <a href="about.html">About</a>
     <a href="contact.html" class="">Contact</a>
     <a href="#" class="cta" data-appt>Request a Quote</a>
@@ -306,7 +306,7 @@
   <div class="menu-btn glass lbl" onclick="document.getElementById('mobile-nav').classList.toggle('open')">Menu</div>
 </header>
 <div id="mobile-nav" class="glass">
-  <a href="products.html">Products</a><a href="./#compounds">Compounds</a>
+  <a href="products.html">Products</a><a href="./#compounds">Elastomers</a>
   <a href="about.html">About</a><a href="contact.html">Contact</a><a href="#" data-appt>Request a Quote</a>
 </div>
 
@@ -375,7 +375,7 @@
 const appt=document.getElementById('appt');
 function openAppt(p){appt.classList.add('open');document.body.style.overflow='hidden';if(p)document.getElementById('appt-product').value=p;
  const pq=document.getElementById('pq');if(pq){const g=n=>(pq.querySelector('[name='+n+']')||{}).value||'';const c=[...document.querySelectorAll('.chip.pick.on')].map(x=>x.dataset.c).join(', ');
-  const lines=[c&&('Compound: '+c),g('id')&&('Inside diameter: '+g('id')+' mm'),g('section')&&('Section: '+g('section')+' mm'),g('hardness')&&('Hardness: '+g('hardness'))].filter(Boolean);
+  const lines=[c&&('Elastomer: '+c),g('id')&&('Inside diameter: '+g('id')+' mm'),g('section')&&('Section: '+g('section')+' mm'),g('hardness')&&('Hardness: '+g('hardness'))].filter(Boolean);
   if(g('qty'))document.getElementById('appt-qty').value=g('qty');
   const m=document.getElementById('appt-msg');if(lines.length&&m&&!m.value.trim())m.value=lines.join(String.fromCharCode(10))+String.fromCharCode(10);}}
 document.addEventListener('click',e=>{const ch=e.target.closest('.chip.pick');if(!ch)return;const on=!ch.classList.contains('on');ch.parentElement.querySelectorAll('.chip.pick').forEach(x=>x.classList.remove('on'));if(on)ch.classList.add('on');});
