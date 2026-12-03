@@ -421,16 +421,9 @@
     <h3>Request a Quote</h3>
     <p class="small">Tell us the part and the duty. We reply within one business day with your quote. A material suggestion is not engineering approval until the application is confirmed.</p>
     <form onsubmit="return submitAppt(event)">
-      <div class="row2">
-        <div class="field"><label>Name</label><input required name="name" placeholder="Your name"></div>
-        <div class="field"><label>Company</label><input name="company" placeholder="Company"></div>
-      </div>
-      <div class="row2">
-        <div class="field"><label>Email</label><input required type="email" name="email" placeholder="you@company.com"></div>
-        <div class="field"><label>Phone</label><input name="phone" placeholder="Phone / WhatsApp"></div>
-      </div>
-      <div class="field"><label>Product of interest</label><input id="appt-product" name="product" placeholder="e.g. Viton O-Ring, steel shaft, aluminium housing"></div>
-      <div class="field"><label>Quantity</label><textarea class="qty" rows="1" name="qty" placeholder="Any Custom Quantity can be manufactured"></textarea></div>
+      <div class="field"><label>Name</label><input required name="name" placeholder="Your name"></div>
+      <div class="field"><label>Email</label><input required type="email" name="email" placeholder="you@company.com"></div>
+      <input type="hidden" id="appt-product" name="product">
       <div class="field"><label>Requirement</label><textarea name="message" placeholder="Medium, pressure, temperature range, quantity, or attach a drawing when we reply."></textarea></div>
       <button class="btn btn-lg btn-solid lbl" type="submit" style="width:100%;margin-top:6px;">Send quote request</button>
     </form>
@@ -459,7 +452,7 @@ const chips=document.getElementById('chips');
 compounds.forEach(c=>{const s=document.createElement('span');s.className='chip glass lbl'+(c==='PTFE'?' solid':'');if(c==='PTFE')s.classList.remove('glass');s.textContent=c;chips.appendChild(s);});
 // ---------- Appointment modal ----------
 const appt=document.getElementById('appt');
-function openAppt(product){appt.classList.add('open');document.body.style.overflow='hidden';if(product)document.getElementById('appt-product').value=product;}
+function openAppt(product){appt.classList.add('open');document.body.style.overflow='hidden';document.getElementById('appt-product').value=product||'';}
 function closeAppt(){appt.classList.remove('open');document.body.style.overflow='';}
 appt.addEventListener('click',e=>{if(e.target===appt)closeAppt();});
 document.querySelectorAll('[data-appt]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openAppt();document.getElementById('mobile-nav').classList.remove('open');}));
@@ -468,7 +461,7 @@ function submitAppt(e){
   const d=Object.fromEntries(new FormData(e.target).entries());
   // In WordPress this posts to the site and emails ashwin@helixengineering.co.in (client ask 27 Nov).
   // Static preview: hand off to the mail client so the flow is demonstrable.
-  const body=`Name: ${d.name}%0ACompany: ${d.company||''}%0AEmail: ${d.email}%0APhone: ${d.phone||''}%0AProduct: ${d.product||''}%0AQuantity: ${d.qty||''}%0A%0A${(d.message||'').replace(/\n/g,'%0A')}`;
+  const body=`Name: ${d.name}%0AEmail: ${d.email}${d.product?'%0AProduct: '+encodeURIComponent(d.product):''}%0A%0A${(d.message||'').replace(/\n/g,'%0A')}`;
   window.location.href=`mailto:ashwin@helixengineering.co.in?subject=Quote request — ${encodeURIComponent(d.product||'Helix')}&body=${body}`;
   return false;
 }

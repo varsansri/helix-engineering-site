@@ -317,10 +317,9 @@
 <h3>Request a Quote</h3>
 <p class="small">Tell us the part and the duty. We reply within one business day with your quote. A material suggestion is not engineering approval until the application is confirmed.</p>
 <form onsubmit="return submitAppt(event)">
-  <div class="row2"><div class="field"><label>Name</label><input required name="name" placeholder="Your name"></div><div class="field"><label>Company</label><input name="company" placeholder="Company"></div></div>
-  <div class="row2"><div class="field"><label>Email</label><input required type="email" name="email" placeholder="you@company.com"></div><div class="field"><label>Phone</label><input name="phone" placeholder="Phone / WhatsApp"></div></div>
-  <div class="field"><label>Product of interest</label><input id="appt-product" name="product" placeholder="e.g. Viton O-Ring, steel shaft, aluminium housing"></div>
-  <div class="field"><label>Quantity</label><textarea class="qty" rows="1" id="appt-qty" name="qty" placeholder="Any Custom Quantity can be manufactured"></textarea></div>
+  <div class="field"><label>Name</label><input required name="name" placeholder="Your name"></div>
+  <div class="field"><label>Email</label><input required type="email" name="email" placeholder="you@company.com"></div>
+  <input type="hidden" id="appt-product" name="product">
   <div class="field"><label>Requirement</label><textarea id="appt-msg" name="message" placeholder="Medium, pressure, temperature range, quantity."></textarea></div>
   <button class="btn btn-lg btn-solid lbl" type="submit" style="width:100%;margin-top:4px;">Send quote request</button>
 </form></div></div>
@@ -330,10 +329,9 @@
 <script>
 
 const appt=document.getElementById('appt');
-function openAppt(p){appt.classList.add('open');document.body.style.overflow='hidden';if(p)document.getElementById('appt-product').value=p;
+function openAppt(p){appt.classList.add('open');document.body.style.overflow='hidden';document.getElementById('appt-product').value=p||'';
  const pq=document.getElementById('pq');if(pq){const g=n=>(pq.querySelector('[name='+n+']')||{}).value||'';const c=[...document.querySelectorAll('.chip.pick.on')].map(x=>x.dataset.c).join(', ');
-  const lines=[c&&('Elastomer: '+c),g('id')&&('Inside diameter: '+g('id')+' mm'),g('section')&&('Section: '+g('section')+' mm'),g('hardness')&&('Hardness: '+g('hardness'))].filter(Boolean);
-  if(g('qty'))document.getElementById('appt-qty').value=g('qty');
+  const lines=[c&&('Elastomer: '+c),g('id')&&('Inside diameter: '+g('id')+' mm'),g('section')&&('Section: '+g('section')+' mm'),g('hardness')&&('Hardness: '+g('hardness')),g('qty')&&('Quantity: '+g('qty'))].filter(Boolean);
   const m=document.getElementById('appt-msg');if(lines.length&&m&&!m.value.trim())m.value=lines.join(String.fromCharCode(10))+String.fromCharCode(10);}}
 document.addEventListener('click',e=>{const ch=e.target.closest('.chip.pick');if(!ch)return;const on=!ch.classList.contains('on');ch.parentElement.querySelectorAll('.chip.pick').forEach(x=>x.classList.remove('on'));if(on)ch.classList.add('on');});
 function closeAppt(){appt.classList.remove('open');document.body.style.overflow='';}
@@ -345,7 +343,7 @@ const _revObs=('IntersectionObserver'in window)?new IntersectionObserver((es)=>{
 function observeReveals(){if(!_revObs){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));return;}document.querySelectorAll('.reveal:not(.in)').forEach(el=>_revObs.observe(el));}
 observeReveals();
 function submitAppt(e){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());
- const body=`Name: ${d.name}%0ACompany: ${d.company||''}%0AEmail: ${d.email}%0APhone: ${d.phone||''}%0AProduct: ${d.product||''}%0AQuantity: ${d.qty||''}%0A%0A${(d.message||'').replace(/\n/g,'%0A')}`;
+ const body=`Name: ${d.name}%0AEmail: ${d.email}${d.product?'%0AProduct: '+encodeURIComponent(d.product):''}%0A%0A${(d.message||'').replace(/\n/g,'%0A')}`;
  window.location.href=`mailto:ashwin@helixengineering.co.in?subject=Quote request — ${encodeURIComponent(d.product||'Helix')}&body=${body}`;return false;}
 
 const CAT=JSON.parse(document.getElementById('catalog').textContent);
