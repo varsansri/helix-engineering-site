@@ -458,7 +458,9 @@ function submitAppt(e){e.preventDefault();const f=e.target,btn=f.querySelector('
  if(!location.hostname.endsWith('helixenggproducts.com')){mail();return false;}
  const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
- fetch('send.php',{method:'POST',body:new FormData(f)}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error('not sent');
+ const post=()=>fetch('send.php',{method:'POST',body:new FormData(f),credentials:'same-origin'}).then(r=>r.text());
+ post().then(t=>{const m=t.match(/(humans_[0-9]+=[0-9]+)/);if(m&&t.trim().charAt(0)!=='{'){document.cookie=m[1]+'; path=/; SameSite=Lax';return post();}return t;})
+ .then(t=>{const j=JSON.parse(t);if(!j.ok)throw new Error('not sent');
   f.innerHTML='<div class="sent"><b>Thank you, '+h(d.name)+'.</b> Your request has reached Helix Engineering. We will reply to '+h(d.email)+' within a few hours.</div>';})
  .catch(()=>{btn.disabled=false;btn.textContent=label;mail();});return false;}
 // ---------- Living aurora shader gradient (WebGL) ----------
