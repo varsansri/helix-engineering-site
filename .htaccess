@@ -10,6 +10,10 @@ RewriteCond %{HTTPS} off
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
+# homepage has one address: / (index.html and the old long name redirect there)
+RewriteCond %{THE_REQUEST} \s/+(index|helix-aurora-live-home)\.html[\s?#]
+RewriteRule ^ / [R=301,L]
+
 # 2. old WordPress products
 RewriteRule ^product/viton\-rubber\-washers/?$ /product.html#rubber-washers-viton-washers [R=301,NE,L]
 RewriteRule ^product/viton\-rubber\-sheet/?$ /product.html#rubber-sheets-viton-sheet [R=301,NE,L]

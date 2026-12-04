@@ -1,11 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Product — Helix Engineering</title>
+<meta name="description" content="Custom rubber parts made to your drawing or sample by Helix Engineering, Coimbatore, India. Choose the elastomer, size and quantity and get a DHL door-delivered quote within a few hours."><link rel="canonical" href="https://helixenggproducts.com/product.html"><link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
 
 
 <style>
   .dhl-sec{padding-bottom:30px!important;}
+  .sent{padding:18px 4px 6px;font-size:17px;line-height:1.6;color:#fff;}.sent b{font-weight:600;display:block;font-size:20px;margin-bottom:6px;}
   /* DHL band: under the homepage hero and on the category page */
   .dhl-band{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:34px;padding:30px 38px;border-color:rgba(255,204,0,.30);background:linear-gradient(160deg,rgba(255,204,0,.10),rgba(255,255,255,.04) 55%,rgba(255,255,255,.02));}
   .dhl-band .logo{height:58px;width:auto;border-radius:9px;display:block;clip-path:inset(0 0 0 0);}
@@ -316,7 +318,7 @@
 <div class="modal-overlay" id="appt"><div class="modal glass"><button class="x" onclick="closeAppt()">×</button>
 <h3>Request a Quote</h3>
 <p class="small">Please give us the specifications and you shall get the DHL Door Delivered quote in the next few hours.</p>
-<form onsubmit="return submitAppt(event)">
+<form onsubmit="return submitAppt(event)"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
   <div class="field"><label>Name</label><input required name="name" placeholder="Your name"></div>
   <div class="field"><label>Email</label><input required type="email" name="email" placeholder="you@company.com"></div>
   <input type="hidden" id="appt-product" name="product">
@@ -342,9 +344,15 @@ bindAppt();
 const _revObs=('IntersectionObserver'in window)?new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target;const sibs=[...el.parentElement.children].filter(c=>c.classList.contains('reveal'));const i=Math.max(0,sibs.indexOf(el));el.style.transitionDelay=(Math.min(i,8)*55)+'ms';el.classList.add('in');_revObs.unobserve(el);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.08}):null;
 function observeReveals(){if(!_revObs){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));return;}document.querySelectorAll('.reveal:not(.in)').forEach(el=>_revObs.observe(el));}
 observeReveals();
-function submitAppt(e){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());
- const body=`Name: ${d.name}%0AEmail: ${d.email}${d.product?'%0AProduct: '+encodeURIComponent(d.product):''}%0A%0A${(d.message||'').replace(/\n/g,'%0A')}`;
- window.location.href=`mailto:ashwin@helixengineering.co.in?subject=Quote request — ${encodeURIComponent(d.product||'Helix')}&body=${body}`;return false;}
+function submitAppt(e){e.preventDefault();const f=e.target,btn=f.querySelector('button[type=submit]'),d=Object.fromEntries(new FormData(f).entries());
+ const mail=()=>{const body=encodeURIComponent('Name: '+d.name+String.fromCharCode(10)+'Email: '+d.email+(d.product?String.fromCharCode(10)+'Product: '+d.product:'')+String.fromCharCode(10,10)+(d.message||''));
+  window.location.href='mailto:ashwin@helixengineering.co.in?subject='+encodeURIComponent('Quote request — '+(d.product||'Helix'))+'&body='+body;};
+ if(!location.hostname.endsWith('helixenggproducts.com')){mail();return false;}
+ const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
+ fetch('send.php',{method:'POST',body:new FormData(f)}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error('not sent');
+  f.innerHTML='<div class="sent"><b>Thank you, '+h(d.name)+'.</b> Your request has reached Helix Engineering. We will reply to '+h(d.email)+' within a few hours.</div>';})
+ .catch(()=>{btn.disabled=false;btn.textContent=label;mail();});return false;}
 
 const CAT=JSON.parse(document.getElementById('catalog').textContent);
 const META=JSON.parse(document.getElementById('meta').textContent);
@@ -365,13 +373,11 @@ function render(){
     ['Sizing','Standard series or to drawing']];
   const s=v.specs||{};
   if(s['Size range'])specRows.push(['Size range',s['Size range']]);
-  specRows.push(['Hardness',s['Hardness']||'[TO CONFIRM] Shore A']);
+  specRows.push(['Hardness',s['Hardness']||'Shore A 20–90']);
   if(s['Colours'])specRows.push(['Colours',s['Colours']]);
   if(s['Service temp. (guide)'])specRows.push(['Service temp. (guide)',s['Service temp. (guide)']]);
   specRows.push(['Moulding route','Compression / transfer / injection']);
-  specRows.push(['Tolerance class','[TO CONFIRM]']);
-  specRows.push(['Minimum order','[TO CONFIRM]']);
-  specRows.push(['Lead time','[TO CONFIRM]']);
+  specRows.push(['Minimum order','Any quantity, even one or two pieces']);
   const specFields=[['Inside Ø','id','mm/inches','text'],['Section','section','mm/inches','text'],['Hardness','hardness','Shore A '+(/\d/.test(s['Hardness']||'')?s['Hardness'].replace('Shore A ',''):'20-90'),'text'],['Quantity','qty','Any Custom Quantity can be manufactured','text']]
     .map(([k,n,ph,im])=>`<label${n==='qty'?' class="wide"':''}><div class="k">${k}</div>${n==='qty'?`<textarea class="v qty" rows="1" name="qty" placeholder="${ph}"></textarea>`:`<input class="v" name="${n}" placeholder="${ph}" inputmode="${im}" autocomplete="off">`}</label>`).join('');
   const related=CAT.filter(x=>x.display!==f.display).slice(0,4)
