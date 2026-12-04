@@ -585,7 +585,7 @@
 const appt=document.getElementById('appt');
 function openAppt(p){appt.classList.add('open');document.body.style.overflow='hidden';document.getElementById('appt-product').value=p||'';
  const pq=document.getElementById('pq');if(pq){const g=n=>(pq.querySelector('[name='+n+']')||{}).value||'';const c=[...document.querySelectorAll('.chip.pick.on')].map(x=>x.dataset.c).join(', ');
-  const lines=[c&&('Elastomer: '+c),g('id')&&('Inside diameter: '+g('id')+' mm'),g('section')&&('Section: '+g('section')+' mm'),g('hardness')&&('Hardness: '+g('hardness')),g('qty')&&('Quantity: '+g('qty'))].filter(Boolean);
+  const lines=[c&&('Elastomer: '+c),g('id')&&('Inside diameter: '+g('id')),g('section')&&('Section: '+g('section')),g('hardness')&&('Hardness: '+g('hardness')),g('qty')&&('Quantity: '+g('qty'))].filter(Boolean);
   const m=document.getElementById('appt-msg');if(lines.length&&m&&!m.value.trim())m.value=lines.join(String.fromCharCode(10))+String.fromCharCode(10);}}
 document.addEventListener('click',e=>{const ch=e.target.closest('.chip.pick');if(!ch)return;const on=!ch.classList.contains('on');ch.parentElement.querySelectorAll('.chip.pick').forEach(x=>x.classList.remove('on'));if(on)ch.classList.add('on');});
 function closeAppt(){appt.classList.remove('open');document.body.style.overflow='';}

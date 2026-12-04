@@ -331,7 +331,7 @@
 const appt=document.getElementById('appt');
 function openAppt(p){appt.classList.add('open');document.body.style.overflow='hidden';document.getElementById('appt-product').value=p||'';
  const pq=document.getElementById('pq');if(pq){const g=n=>(pq.querySelector('[name='+n+']')||{}).value||'';const c=[...document.querySelectorAll('.chip.pick.on')].map(x=>x.dataset.c).join(', ');
-  const lines=[c&&('Elastomer: '+c),g('id')&&('Inside diameter: '+g('id')+' mm'),g('section')&&('Section: '+g('section')+' mm'),g('hardness')&&('Hardness: '+g('hardness')),g('qty')&&('Quantity: '+g('qty'))].filter(Boolean);
+  const lines=[c&&('Elastomer: '+c),g('id')&&('Inside diameter: '+g('id')),g('section')&&('Section: '+g('section')),g('hardness')&&('Hardness: '+g('hardness')),g('qty')&&('Quantity: '+g('qty'))].filter(Boolean);
   const m=document.getElementById('appt-msg');if(lines.length&&m&&!m.value.trim())m.value=lines.join(String.fromCharCode(10))+String.fromCharCode(10);}}
 document.addEventListener('click',e=>{const ch=e.target.closest('.chip.pick');if(!ch)return;const on=!ch.classList.contains('on');ch.parentElement.querySelectorAll('.chip.pick').forEach(x=>x.classList.remove('on'));if(on)ch.classList.add('on');});
 function closeAppt(){appt.classList.remove('open');document.body.style.overflow='';}
@@ -372,7 +372,7 @@ function render(){
   specRows.push(['Tolerance class','[TO CONFIRM]']);
   specRows.push(['Minimum order','[TO CONFIRM]']);
   specRows.push(['Lead time','[TO CONFIRM]']);
-  const specFields=[['Inside Ø','id','mm','decimal'],['Section','section','mm','decimal'],['Hardness','hardness','Shore A '+(/\d/.test(s['Hardness']||'')?s['Hardness'].replace('Shore A ',''):'20-90'),'text'],['Quantity','qty','Any Custom Quantity can be manufactured','text']]
+  const specFields=[['Inside Ø','id','mm/inches','text'],['Section','section','mm/inches','text'],['Hardness','hardness','Shore A '+(/\d/.test(s['Hardness']||'')?s['Hardness'].replace('Shore A ',''):'20-90'),'text'],['Quantity','qty','Any Custom Quantity can be manufactured','text']]
     .map(([k,n,ph,im])=>`<label${n==='qty'?' class="wide"':''}><div class="k">${k}</div>${n==='qty'?`<textarea class="v qty" rows="1" name="qty" placeholder="${ph}"></textarea>`:`<input class="v" name="${n}" placeholder="${ph}" inputmode="${im}" autocomplete="off">`}</label>`).join('');
   const related=CAT.filter(x=>x.display!==f.display).slice(0,4)
     .map(x=>`<a class="rcard glass" href="product.html#${x.variants[0].slug}"><div style="font-size:17px;font-weight:500;letter-spacing:-0.02em">${x.display}</div><div class="lbl" style="margin-top:9px;font-size:9px;color:var(--dim)">${x.count} variants</div></a>`).join('');
