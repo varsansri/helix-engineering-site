@@ -2,6 +2,11 @@
 Options -Indexes
 RewriteEngine On
 
+# 0. old domain helixengineering.co.in (alias) -> new domain
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^(www\.)?helixengineering\.co\.in$ [NC]
+RewriteRule ^(.*)$ https://helixenggproducts.com/$1 [R=301,L]
+
 # 1. www -> bare domain, http -> https (one hop)
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteCond %{HTTP_HOST} ^www\.helixenggproducts\.com$ [NC]
