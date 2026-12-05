@@ -291,13 +291,44 @@
   .wa-float:hover{color:#0B2E17;transform:translateY(-2px);}
   .wa-float:active{transform:scale(.97);}
   @media (max-width:640px){.wa-float span{display:none;}.wa-float{padding:13px;right:16px;bottom:16px;}}
+
+  header.site{flex-wrap:wrap;column-gap:18px;row-gap:12px;}
+  header.site{transition:background-color .25s ease;}
+  header.site.stuck{background:rgba(20,14,44,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(255,255,255,.06);}
+  .hsearch{position:relative;flex:1 1 220px;max-width:380px;margin-right:auto;}
+  .hsearch input{width:100%;height:46px;padding:0 44px 0 44px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(20,14,44,.62);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);color:var(--ink);font:500 15px/1 'Plus Jakarta Sans',system-ui,sans-serif;outline:none;transition:border-color .2s ease,background-color .2s ease;-webkit-appearance:none;appearance:none;}
+  .hsearch input::placeholder{color:var(--dim);opacity:1;}
+  .hsearch input:focus{border-color:rgba(122,223,245,.6);background:rgba(20,14,44,.82);}
+  .hsearch input::-webkit-search-cancel-button{display:none;}
+  .hsearch .s-ico{position:absolute;z-index:2;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--cyan);pointer-events:none;}
+  .hsearch .s-key{position:absolute;z-index:2;right:14px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--dim);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:2px 7px;pointer-events:none;}
+  .hsearch .s-clear{position:absolute;z-index:2;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;display:none;}
+  .hsearch.has .s-clear{display:block;}.hsearch.has .s-key,.hsearch:focus-within .s-key{display:none;}
+  .s-res{position:absolute;left:0;top:calc(100% + 8px);width:max(100%,440px);max-height:min(70vh,560px);overflow:auto;padding:6px;border-radius:18px;background:rgba(22,15,48,.96);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -12px rgba(0,0,0,.6);z-index:70;opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top left;visibility:hidden;transition:opacity .15s ease-out,transform .15s cubic-bezier(.23,1,.32,1),visibility 0s linear .15s;}
+  .hsearch.open .s-res{opacity:1;transform:none;visibility:visible;transition:opacity .15s ease-out,transform .15s cubic-bezier(.23,1,.32,1),visibility 0s;}
+  .s-res a,.s-res button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:12px;color:var(--ink);text-align:left;background:none;border:0;font:inherit;cursor:pointer;}
+  .s-res a.act,.s-res button.act{background:rgba(201,165,245,.14);}
+  @media (hover:hover){.s-res a:hover,.s-res button:hover{background:rgba(201,165,245,.14);}}
+  .s-res .th{width:44px;height:44px;flex:none;border-radius:10px;background:#241a4d center/cover no-repeat;}
+  .s-res .th.pg{display:grid;place-items:center;color:var(--cyan);font-size:18px;}
+  .s-res .th.cd{display:grid;place-items:center;color:var(--lilac);font-size:11px;font-weight:600;letter-spacing:.04em;}
+  .s-res .tx{min-width:0;}.s-res .nm{display:block;font-size:15px;font-weight:600;line-height:1.25;}
+  .s-res .nm mark{background:none;color:var(--cyan);}
+  .s-res .sb{display:block;font-size:13px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .s-res .s-none{padding:12px 10px 6px;font-size:14px;color:var(--muted);}
+  .s-res .s-all{justify-content:center;font-size:13px;color:var(--cyan);border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 12px 12px;margin-top:4px;padding:11px;}
+  @media (max-width:1180px){.hsearch{order:3;flex-basis:100%;max-width:none;margin-right:0;}.s-res{width:100%;}}
+  @media (max-width:640px){.hsearch input{height:44px;font-size:16px;}.hsearch .s-key{display:none;}}
+  @media (prefers-reduced-motion:reduce){.s-res,.hsearch.open .s-res{transition:none;transform:none;}}
+
 </style>
-</head><body>
+<script src="search.js" defer></script></head><body>
 <div class="bg-fallback"></div><canvas id="bg-shader"></canvas><div class="grain"></div>
 <svg width="0" height="0" style="position:absolute"><defs><filter id="liquid"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 
 <header class="site">
   <a class="brand" href="./"><img class="mark" src="helix-mark-white.png" alt="Helix mark"><img class="word" src="helix-wordmark-white.png" alt="Helix Engineering"></a>
+  <div class="hsearch" role="search"><svg class="s-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="hx-q" placeholder="Search products" autocomplete="off" spellcheck="false" aria-label="Search products" aria-controls="hx-res" aria-expanded="false" aria-autocomplete="list"><span class="s-key" aria-hidden="true">/</span><button type="button" class="s-clear" aria-label="Clear search">&times;</button><div class="s-res" id="hx-res" role="listbox"></div></div>
   <nav class="pill glass">
     <a href="products.html" class="on">Products</a>
     <a href="./#compounds">Elastomers</a>
